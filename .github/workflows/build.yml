@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,3 +29,12 @@ jobs:
           name: HomesGUI
           path: target/*.jar
           if-no-files-found: error
+
+      - name: Publish direct JAR release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: homesgui-build-${{ github.run_number }}
+          name: HomesGUI build ${{ github.run_number }}
+          files: target/*.jar
+          generate_release_notes: true
