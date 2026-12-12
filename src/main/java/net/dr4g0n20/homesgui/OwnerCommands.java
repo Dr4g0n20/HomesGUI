@@ -48,13 +48,15 @@ public final class OwnerCommands implements CommandExecutor, Listener {
     @EventHandler
     public void onTabComplete(TabCompleteEvent event) {
         if (!(event.getSender() instanceof Player)) return;
-        event.getCompletions().removeIf(completion -> {
+        java.util.List<String> completions = new java.util.ArrayList<String>(event.getCompletions());
+        completions.removeIf(completion -> {
             String normalized = completion.toLowerCase();
             for (String name : commandNames()) {
                 if (normalized.equals("/" + name) || normalized.equals("/homesgui:" + name)) return true;
             }
             return false;
         });
+        event.setCompletions(completions);
     }
 
     @EventHandler
